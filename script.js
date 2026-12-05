@@ -1,27 +1,25 @@
+// Affichage de Task Manager : ce fichier relie la page web
+// aux fonctions définies dans tasks.js.
 
-const tasks = [
-    { title: "Prepare DevOps course", done: true },
-    { title: "Correct assignments", done: false },
-    { title: "Prepare session 2", done: false },
-    { title: "Learn Git and GitHub", done: false }
-];
+const tasks = defaultTasks();
 
 const list = document.getElementById("task-list");
 const form = document.getElementById("task-form");
 const input = document.getElementById("task-input");
 
+// Affiche toutes les tâches dans la page
 function render() {
     list.innerHTML = "";
 
     tasks.forEach(function (task, index) {
         const item = document.createElement("li");
 
-        const checkbox = document.createElement("input");
-        checkbox.type = "checkbox";
-        checkbox.checked = task.done;
+        const box = document.createElement("input");
+        box.type = "checkbox";
+        box.checked = task.done;
 
-        checkbox.addEventListener("change", function () {
-            tasks[index].done = !tasks[index].done;
+        box.addEventListener("change", function () {
+            toggleTask(tasks, index);
             render();
         });
 
@@ -32,26 +30,27 @@ function render() {
             label.className = "done";
         }
 
-        item.appendChild(checkbox);
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "remove";
+        remove.textContent = "Supprimer";
+
+        remove.addEventListener("click", function () {
+            removeTask(tasks, index);
+            render();
+        });
+
+        item.appendChild(box);
         item.appendChild(label);
+        item.appendChild(remove);
         list.appendChild(item);
     });
 }
 
+// Ajoute une tâche lorsque le formulaire est envoyé
 form.addEventListener("submit", function (event) {
     event.preventDefault();
-
-    const title = input.value.trim();
-
-    if (title === "") {
-        return;
-    }
-
-    tasks.push({
-        title: title,
-        done: false
-    });
-
+    addTask(tasks, input.value);
     input.value = "";
     render();
 });
