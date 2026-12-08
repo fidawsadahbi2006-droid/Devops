@@ -19,7 +19,7 @@ jobs:
         with:
           node-version: 24
 
-           - name: Run tests
+      - name: Run tests
         run: npm test
 
       - name: Build the application
