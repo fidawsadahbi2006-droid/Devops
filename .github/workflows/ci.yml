@@ -1,5 +1,5 @@
 
-name: Task Manager CI
+name: Tests et build
 
 on:
   push:
@@ -21,3 +21,11 @@ jobs:
 
       - name: Run tests
         run: npm test
+              - name: Build the application
+        run: npm run build
+
+      - name: Save the artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: task-manager-web
+          path: dist/
